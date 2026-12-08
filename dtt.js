@@ -388,6 +388,9 @@ function sendInitialData() {
 }
 
 function sendTokens() {
+	// Only the TV client opens the WebSocket; other clients (and the TV while the touch client
+	// isn't connected) would otherwise throw when a token is created or an actor updated.
+	if (!socket || socket.readyState !== WebSocket.OPEN) return;
 	const tokenDataList = canvas.tokens.placeables.map((token) => {
 		return {
 			id: token.id,
