@@ -388,6 +388,7 @@ function sendInitialData() {
 }
 
 function sendTokens() {
+	if (!socket || socket.readyState !== WebSocket.OPEN) return;
 	const tokenDataList = canvas.tokens.placeables.map((token) => {
 		return {
 			id: token.id,
