@@ -2,12 +2,12 @@
   "id": "digital-tabletops",
   "title": "Digital Tabletops",
   "description": "Adds controls useful for in-person sessions on a large format display (such as a TV). Can connect with my external program to receive coordinates of touch events from an infrared touch device.",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
   },
-  "license": "CC-BY-NC-4.0",
+  "license": "AGPLv3",
   "authors": [
     {
       "name": "Digital TableTops",
