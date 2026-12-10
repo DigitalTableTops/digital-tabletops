@@ -316,6 +316,8 @@ function connectWebSocket() {
 				const tokenDocument = canvas.scene.tokens.get(data.id);
 				if (tokenDocument) {
 					if (tokenDocument.isOwner) {
+						const prevX = tokenDocument.x;
+						const prevY = tokenDocument.y;
 						await tokenDocument.update(
 							{
 								x: data.x,
@@ -323,6 +325,9 @@ function connectWebSocket() {
 							},
 							{ animate: false },
 						);
+						if (tokenDocument.x === prevX && tokenDocument.y === prevY && socket?.readyState === WebSocket.OPEN) {
+							socket.send(JSON.stringify({ type: "MOVE_BLOCKED", id: tokenDocument.id }));
+						}
 					} else {
 						console.warn("User lacks permission to move token");
 					}
